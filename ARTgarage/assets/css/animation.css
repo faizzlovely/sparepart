@@ -1,0 +1,309 @@
+/* ============================================================
+   ARTgarage - Animation CSS
+   ============================================================ */
+
+/* ============================================================
+   RGB / NEON BUTTON
+   ============================================================ */
+.rgb-btn {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+.rgb-btn::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    background: linear-gradient(
+        var(--rgb-angle, 0deg),
+        #ff0000, #ff7700, #ffff00, #00ff00,
+        #0000ff, #8b00ff, #ff0000
+    );
+    border-radius: inherit;
+    z-index: -1;
+    animation: rgbRotate 3s linear infinite;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+.rgb-btn:hover::before, .rgb-btn:focus::before { opacity: 1; }
+@keyframes rgbRotate {
+    0%   { --rgb-angle: 0deg; }
+    100% { --rgb-angle: 360deg; }
+}
+
+@property --rgb-angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+}
+
+/* ============================================================
+   NEON TEXT EFFECTS
+   ============================================================ */
+.neon-text-orange {
+    color: var(--orange);
+    text-shadow:
+        0 0 7px var(--orange),
+        0 0 10px var(--orange),
+        0 0 21px var(--orange),
+        0 0 42px #f97316,
+        0 0 82px #f97316,
+        0 0 92px #f97316;
+    animation: neonFlicker 4s infinite;
+}
+@keyframes neonFlicker {
+    0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+        text-shadow:
+            0 0 7px var(--orange),
+            0 0 10px var(--orange),
+            0 0 21px var(--orange),
+            0 0 42px #f97316,
+            0 0 82px #f97316;
+    }
+    20%, 24%, 55% {
+        text-shadow: none;
+        color: #f97316aa;
+    }
+}
+
+/* ============================================================
+   FLOAT ANIMATION
+   ============================================================ */
+.float-anim {
+    animation: float 3s ease-in-out infinite;
+}
+.float-anim-delay-1 { animation-delay: 0.5s; }
+.float-anim-delay-2 { animation-delay: 1s; }
+.float-anim-delay-3 { animation-delay: 1.5s; }
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+/* ============================================================
+   PULSE GLOW
+   ============================================================ */
+.pulse-glow {
+    animation: pulseGlow 2s ease-in-out infinite;
+}
+@keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 0 20px rgba(249,115,22,0.3); }
+    50% { box-shadow: 0 0 50px rgba(249,115,22,0.7), 0 0 80px rgba(239,68,68,0.3); }
+}
+
+/* ============================================================
+   SLIDE IN ANIMATIONS
+   ============================================================ */
+.slide-up {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: slideUp 0.6s ease forwards;
+}
+.slide-left {
+    opacity: 0;
+    transform: translateX(-30px);
+    animation: slideLeft 0.6s ease forwards;
+}
+.slide-right {
+    opacity: 0;
+    transform: translateX(30px);
+    animation: slideRight 0.6s ease forwards;
+}
+@keyframes slideUp { to { opacity: 1; transform: translateY(0); } }
+@keyframes slideLeft { to { opacity: 1; transform: translateX(0); } }
+@keyframes slideRight { to { opacity: 1; transform: translateX(0); } }
+
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.3s; }
+.delay-4 { animation-delay: 0.4s; }
+.delay-5 { animation-delay: 0.5s; }
+
+/* ============================================================
+   SHIMMER EFFECT
+   ============================================================ */
+.shimmer {
+    position: relative;
+    overflow: hidden;
+}
+.shimmer::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255,255,255,0.05) 50%,
+        transparent 100%
+    );
+    animation: shimmer 2s infinite;
+}
+@keyframes shimmer {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+/* ============================================================
+   PARTICLE EFFECTS
+   ============================================================ */
+.particle {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: particleFloat linear infinite;
+}
+@keyframes particleFloat {
+    0% { opacity: 0; transform: translateY(100vh) scale(0); }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(-100px) scale(1); }
+}
+
+/* ============================================================
+   HERO ANIMATIONS
+   ============================================================ */
+.hero-title-anim {
+    animation: heroTitleIn 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    opacity: 0;
+}
+@keyframes heroTitleIn {
+    0% { opacity: 0; transform: translateY(40px) skewY(3deg); }
+    100% { opacity: 1; transform: translateY(0) skewY(0); }
+}
+
+.hero-sub-anim {
+    animation: heroSubIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
+    opacity: 0;
+}
+@keyframes heroSubIn {
+    0% { opacity: 0; transform: translateX(-20px); }
+    100% { opacity: 1; transform: translateX(0); }
+}
+
+.hero-cta-anim {
+    animation: heroCTAIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.6s forwards;
+    opacity: 0;
+}
+@keyframes heroCTAIn {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================
+   WHEEL SPIN
+   ============================================================ */
+.wheel-bg-decor {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(249,115,22,0.1);
+    animation: wheelBgSpin 20s linear infinite;
+}
+.wheel-bg-decor.large {
+    width: 600px; height: 600px;
+    top: -100px; right: -200px;
+}
+.wheel-bg-decor.medium {
+    width: 400px; height: 400px;
+    top: 50px; right: -100px;
+    animation-direction: reverse;
+    animation-duration: 15s;
+}
+@keyframes wheelBgSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+/* ============================================================
+   CARD HOVER EFFECTS
+   ============================================================ */
+.card-lift {
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.card-lift:hover {
+    transform: translateY(-8px) scale(1.01);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3), 0 0 30px rgba(249,115,22,0.15);
+}
+
+/* ============================================================
+   NEON BORDER ANIMATION
+   ============================================================ */
+.neon-border {
+    position: relative;
+}
+.neon-border::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    background: linear-gradient(
+        90deg,
+        var(--orange),
+        var(--red),
+        var(--orange),
+        var(--red)
+    );
+    background-size: 300% 100%;
+    animation: neonBorderAnim 3s linear infinite;
+    z-index: -1;
+}
+@keyframes neonBorderAnim {
+    0% { background-position: 0% 0%; }
+    100% { background-position: 300% 0%; }
+}
+
+/* ============================================================
+   COUNTER ANIMATION
+   ============================================================ */
+.counter-wrap { display: inline-block; }
+
+/* ============================================================
+   SCROLL INDICATOR
+   ============================================================ */
+.scroll-indicator {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    animation: bounceDown 2s ease-in-out infinite;
+}
+.scroll-indicator span {
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+}
+.scroll-indicator i { color: var(--orange); }
+@keyframes bounceDown {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+}
+
+/* ============================================================
+   TYPING EFFECT
+   ============================================================ */
+.typing-cursor::after {
+    content: '|';
+    color: var(--orange);
+    animation: blinkCursor 1s infinite;
+}
+@keyframes blinkCursor {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+}
+
+/* ============================================================
+   STAGGER CHILDREN
+   ============================================================ */
+.stagger-children > * {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.stagger-children.animated > *:nth-child(1) { opacity: 1; transform: none; transition-delay: 0.1s; }
+.stagger-children.animated > *:nth-child(2) { opacity: 1; transform: none; transition-delay: 0.2s; }
+.stagger-children.animated > *:nth-child(3) { opacity: 1; transform: none; transition-delay: 0.3s; }
+.stagger-children.animated > *:nth-child(4) { opacity: 1; transform: none; transition-delay: 0.4s; }
+.stagger-children.animated > *:nth-child(5) { opacity: 1; transform: none; transition-delay: 0.5s; }
+.stagger-children.animated > *:nth-child(6) { opacity: 1; transform: none; transition-delay: 0.6s; }
